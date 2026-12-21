@@ -1,13 +1,8 @@
+import os
 
 from creasoning import creasoning
-api_key_google = [
-    "AIzaSyAtl_NM0nWfVMClZ_molEV6BW0IhDnhmxE",
-    "AIzaSyBbo6_ZUbFVbgZZRhvaEq6FvM1pf2WnGsQ",
-    "AIzaSyDJs0oTgwjITM6vFaVhRW17OiqaLGMowV0",
-    "AIzaSyCWhyT8AJBgyHdr0jWy8LsEf0l5G64XLSY",
-    
-]
-api_key_ollama = "ollama"
+api_key_google = [k.strip() for k in os.getenv("GOOGLE_API_KEYS", "").split(",") if k.strip()]
+api_key_ollama = os.getenv("OLLAMA_API_KEY", "ollama")
 
 import json
 from reasoning_graph import reasoning_graph
@@ -47,13 +42,15 @@ def path_to_solution_string(path_dict):
 
 
 if __name__ == "__main__":
+    if len(api_key_google) < 4:
+        raise SystemExit("The legacy demo expects four comma-separated entries in GOOGLE_API_KEYS.")
 
 
 
 
    
     
-    problem = """HARD SIGNAL & SYSTEM PROBLEM (COPY-READY)
+    problem = r"""HARD SIGNAL & SYSTEM PROBLEM (COPY-READY)
 
 Problem:
 Consider a continuous-time LTI system \mathcal{S} whose output is
