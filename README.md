@@ -6,6 +6,8 @@ GCR-LLM is a research software framework for testing whether heterogeneous reaso
 
 This repository is a research prototype. It separates historical exploratory code from the reproducible experimental framework and treats empirical claims as hypotheses until evaluated.
 
+For a controlled comparison against similarity and consensus on identical candidates, see the [candidate-selection study](https://github.com/amirhoseinnaderali-pixel/graph-structured-reasoning-research).
+
 ## Research question
 
 Can heterogeneous reasoning trajectories produced by multiple language models be represented as a graph, and can graph structure provide useful signals for selecting or aggregating reasoning paths more effectively than independent candidate ranking?
